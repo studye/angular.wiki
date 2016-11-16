@@ -4,7 +4,7 @@ Angular2 Table of Contents
 2. How Angular Works `김상욱`님
 3. Built-in Directives + Forms in Angular 2 + HTTP
 4. Routing `김지한`님
-5. Dependency Injection
+5. Dependency Injection `이현철`님
 6. Data Architecture with Observables - Part 1: Services + Part 2: View Components 
 7. Introduction to Redux with TypeScript + Intermediate Redux in Angular `주희.bak`님
 8. Advanced Components
