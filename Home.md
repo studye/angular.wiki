@@ -1,4 +1,4 @@
-Welcome to the angular wiki!
+Angular2 Table of Contents
 
 1. Writing your First Angular 2 Web Application +  TypeScript `송효종`님
 2. How Angular Works
