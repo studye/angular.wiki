@@ -1,7 +1,7 @@
 Angular2 Table of Contents
 
 1. Writing your First Angular 2 Web Application +  TypeScript `송효종`님
-2. How Angular Works
+2. How Angular Works `김상욱`님
 3. Built-in Directives + Forms in Angular 2 + HTTP
 4. Routing `김지한`님
 5. Dependency Injection
