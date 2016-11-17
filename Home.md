@@ -3,11 +3,11 @@
 ### Table of Contents
 
 1. `송효종`: [[Writing your First Angular 2 Web Application +  TypeScript]]
-2. `김상욱`: How Angular Works 
-3. `현성식`: Built-in Directives + Forms in Angular 2 + HTTP
-4. `김지한`: Routing 
-5. `이현철`: Dependency Injection 
-6. `김병관`: Data Architecture with Observables - Part 1: Services + Part 2: View Components  
-7. `밬주희`: Introduction to Redux with TypeScript + Intermediate Redux in Angular 
-8. `윤해든`: Advanced Components
-9. `손찬욱`: Testing 
+2. `김상욱`: [[How Angular Works]]
+3. `현성식`: [[Built-in Directives + Forms in Angular 2 + HTTP]]
+4. `김지한`: [[Routing]] 
+5. `이현철`: [[Dependency Injection]] 
+6. `김병관`: [[Data Architecture with Observables - Part 1: Services + Part 2: View Components]]  
+7. `밬주희`: [[Introduction to Redux with TypeScript + Intermediate Redux in Angular]] 
+8. `윤해든`: [[Advanced Components]]
+9. `손찬욱`: [[Testing]] 
