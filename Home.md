@@ -1,4 +1,6 @@
-Angular2 Table of Contents
+## Angular2 
+
+### Table of Contents
 
 1. `송효종`: Writing your First Angular 2 Web Application +  TypeScript 
 2. `김상욱`: How Angular Works 
