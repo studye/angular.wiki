@@ -6,6 +6,6 @@ Angular2 Table of Contents
 4. `김지한`: Routing 
 5. `이현철`: Dependency Injection 
 6. `김병관`: Data Architecture with Observables - Part 1: Services + Part 2: View Components  
-7. `밝주희`: Introduction to Redux with TypeScript + Intermediate Redux in Angular 
+7. `밬주희`: Introduction to Redux with TypeScript + Intermediate Redux in Angular 
 8. `윤해든`: Advanced Components
 9. `손찬욱`: Testing 
