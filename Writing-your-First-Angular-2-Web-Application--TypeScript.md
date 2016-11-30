@@ -16,4 +16,6 @@
 #### Types
 #### Classes
 
+[ES6 Class 문법 ](https://medium.com/@kennyd98/test-84871b82f990#.m0pu628st)
+
 > 그외 feature 에 대한 내용은 차차 나옴.
