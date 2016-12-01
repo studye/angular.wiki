@@ -9,7 +9,7 @@
 * typescript는 es6의 superset.
 * 고로 브라우저가 이해할 수 있도록 transpiler를 이용해 변환을 하게 됨.
 * 고로 es6 + typescript 문법을 막 써도 됨.
-* angular2 가 꼭 typescript(문법)를 필요로 하는 것은 아님.
+* `하지만 angular2 가 꼭 typescript(문법)를 필요로 하는 것은 아님.`  
 ![](https://cloud.githubusercontent.com/assets/304682/20714247/bc062aa4-b68e-11e6-9e7c-d440277cf0ac.png)
 
 ### 이 장에서 소개하는 typescript feature 몇 가지...  
