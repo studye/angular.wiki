@@ -56,9 +56,27 @@ something = [1, 2, 3];
 function setName(name: string): void {
   this.name = name;
 }
+
+// 그외 undefined, null 등도 있다. 
 ````
 #### Classes
-
-[ES6 Class 문법 ](https://medium.com/@kennyd98/test-84871b82f990#.m0pu628st)
+* ES6와 마찬가지로 Class 문법을 지원한다.
+  * [ES6 Class 문법 ](https://medium.com/@kennyd98/test-84871b82f990#.m0pu628st) 참고 
+```` typescript
+// constructors, methods, properties
+class Person extends People {
+  first_name: string;
+  last_name: string;
+  age: number;
+  
+  constructor() {
+  }
+  great() {
+    console.log( "Hello", this.first_name );
+  }
+}
+var p: Person = new Person();
+````
+* `ES6의 class 와는 뭐가 다를까?`
 
 > 그외 feature 에 대한 내용은 차차 나옴.
