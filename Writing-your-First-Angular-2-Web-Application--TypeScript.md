@@ -12,6 +12,10 @@
 * `하지만 angular2 가 꼭 typescript(문법)를 필요로 하는 것은 아님.`  
 ![](https://cloud.githubusercontent.com/assets/304682/20714247/bc062aa4-b68e-11e6-9e7c-d440277cf0ac.png)
 
+> typescript의 설치 방법은 npm을 이용한다.  
+`npm install -g typescript`   
+현재 최신 버젼은 2.0.8
+
 ### 이 장에서 소개하는 typescript feature 몇 가지...  
 #### Types
 * typescript의 가장 큰 특징 중 하나이다.
