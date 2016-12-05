@@ -7,10 +7,32 @@
 ##### angular 기본 architecture는 다음과 같음을 기억하고 예제를 살펴보면 더 좋음.
 ![anruglar2 overview](https://angular.io/resources/images/devguide/architecture/overview2.png)
 
-> 책의 예제는 angular-cli를 이용하는데 angluar-cli가 생성하는 scaffolding이 책과 약간 다름.  
-angular-cli의 scaffolding 구조는 기본적으로 angular.io/docs 에 소개된 예제의 구조를 따르고 있음.
+* 책의 예제는 angular-cli를 이용하는데 angluar-cli가 생성하는 scaffolding이 책과 약간 다름.( 버젼에 따라... )    
+* angular-cli의 scaffolding 구조는 기본적으로 angular.io/docs 에 소개된 예제의 구조를 따르고 있음.
 
 ### 첫번째 예제
+
+* 설치 
+```` javascript
+// typscript 설치
+npm install -g typescript  
+// angular-cli 설치 
+npm install -g angular-cli@1.0.0-beta.21
+// angular-cli를 이용한 프로젝트 생성  
+ng new angular2_hello_world
+````
+* ng new를 이용한 프로젝트 생성시의 구조  
+![screenshot 2016-11-28 23 24 48](https://cloud.githubusercontent.com/assets/304682/20888383/0373694e-bb42-11e6-8152-4d745e9e763b.png)
+* `npm install` 로 package.json의 모듈을 설치한 후  
+* 진입점인 src/index.html  
+![screenshot 2016-11-28 23 33 08](https://cloud.githubusercontent.com/assets/304682/20888430/4a6267b0-bb42-11e6-8c76-2a4e5116044c.png)
+* `ng serve` 로 서버를 실행 시킴 ( http://localhost:4200 )  
+![screenshot 2016-12-05 23 29 49](https://cloud.githubusercontent.com/assets/304682/20888527/be7d7d7e-bb42-11e6-99ea-894788dcc177.png)
+
+여기까지 따라하면 angular-cli를 이용해 프로젝트를 생성하고 angular2 web application을 한번 띄어 봐 본 것.
+> ng serve 에서 tsc 빌드 등의 처리가 모두 수행 됨.
+
+
 
 ### 두번째 예제 
 
