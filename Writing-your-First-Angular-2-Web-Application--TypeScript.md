@@ -1,8 +1,18 @@
 # Writing your First Angular 2 Web Application
 
+### 간단한 설명
+* 이 장에서는 angular2의 맛보기 예제를 소개함.
+* angular2 이용시의 소스 구조를 간단히 엿볼 수 있음.
+  
+##### angular 기본 architecture는 다음과 같음을 기억하고 예제를 살펴보면 더 좋음.
 ![anruglar2 overview](https://angular.io/resources/images/devguide/architecture/overview2.png)
 
+> 책의 예제는 angular-cli를 이용하는데 angluar-cli가 생성하는 scaffolding이 책과 약간 다름.  
+angular-cli의 scaffolding 구조는 기본적으로 angular.io/docs 에 소개된 예제의 구조를 따르고 있음.
 
+### 첫번째 예제
+
+### 두번째 예제 
 
 
 # TypeScript 
