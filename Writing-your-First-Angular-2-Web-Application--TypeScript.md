@@ -32,7 +32,26 @@ ng new angular2_hello_world
 여기까지 따라하면 angular-cli를 이용해 프로젝트를 생성하고 angular2 web application을 한번 띄어 봐 본 것.
 > ng serve 에서 tsc 빌드 등의 처리가 모두 수행 됨.
 
-
+* 이제 angular의 기본 구성 요소인 component를 생성.
+* `ng generate component hello-world`  
+* 일반적으로 우리가 생각하는 UI Component가 가질만한 요소들의 파일들이 생성됨. ( html, css, js, + test )
+![screenshot 2016-11-28 23 42 04](https://cloud.githubusercontent.com/assets/304682/20889116/1c6af6ee-bb45-11e6-80d7-6c77c77af903.png)  
+![screenshot 2016-11-28 23 42 25](https://cloud.githubusercontent.com/assets/304682/20889149/403c29f8-bb45-11e6-9ee1-1219010ce0d9.png)
+* 중요 소스인 .ts를 봐 보면   
+![screenshot 2016-11-28 23 42 56](https://cloud.githubusercontent.com/assets/304682/20889242/976077b6-bb45-11e6-99ab-1d62a4351ee4.png)
+* 먼저 `@angular/core` 를 import 하는 것을 볼 수 있음.
+* `./node_module/@angular/core` 안의...
+* Component는 일반적으로 두 영역으로 나눠서 볼 수 있음
+  * Component Annotation (Decorator)
+  * Component class  
+* Annotation 은 metadata를 설정하는 부분임.
+  * selector
+  * templateUrl or template
+  * styleUrls or style ( style 부분이 기존과 좀 다른게 동작함. style-encapsulation )
+* 추가한 component 가 화면에 표시될 수 있도록 추가  
+![screenshot 2016-12-05 23 57 39](https://cloud.githubusercontent.com/assets/304682/20889511/a19bbd0c-bb46-11e6-9116-7bac959e421b.png)  
+![screenshot 2016-12-05 23 58 51](https://cloud.githubusercontent.com/assets/304682/20889566/ca89e6ee-bb46-11e6-963a-834b2905ab2c.png)
+> app.modules.ts 의 declarations 항목에 HelloWorldComponent 를 추가해야 함.
 
 ### 두번째 예제 
 
@@ -43,7 +62,8 @@ ng new angular2_hello_world
 * 고로 브라우저가 이해할 수 있도록 transpiler를 이용해 변환을 하게 됨.
 * 어차피 변환하는거 편하게 es6 및 typescript 문법을 사용해도 괜찮음.
 * `하지만 angular2 가 꼭 typescript(문법)를 필요로 하는 것은 아님.`  
-![](https://cloud.githubusercontent.com/assets/304682/20714247/bc062aa4-b68e-11e6-9e7c-d440277cf0ac.png)
+![](https://cloud.githubusercontent.com/assets/304682/20714247/bc062aa4-b68e-11e6-9e7c-d440277cf0ac.png)  
+
 
 > typescript의 설치 방법은 npm을 이용한다.  
 `npm install -g typescript`   
