@@ -26,7 +26,8 @@
 ```` javascript
 var name: string; // 뒤에 type을 붙여준다.
 
-function greetText(name: string): string { // arguments의 type과 함수의 반환값에 대한 type을 선언해 준다.
+// arguments의 type과 함수의 반환값에 대한 type을 선언해 준다.  
+function greetText(name: string): string { 
   return "Hello " + name;
 }
 ````
