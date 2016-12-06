@@ -2,7 +2,10 @@
 
 ### Table of Contents
 
-1. `송효종`: [[Writing your First Angular 2 Web Application +  TypeScript]]
+1. `송효종`: 
+  1. [[Writing your First Angular 2 Web Application TypeScript (1)]]
+  1. [[Writing your First Angular 2 Web Application TypeScript (2)]]
+  1. [[Writing your First Angular 2 Web Application TypeScript (3)]]
 2. `김상욱`: [[How Angular Works]]
 3. `현성식`: [[Built-in Directives + Forms in Angular 2 + HTTP]]
 4. `김지한`: [[Routing]] 
