@@ -51,7 +51,23 @@ ng new angular2_hello_world
 * 추가한 component 가 화면에 표시될 수 있도록 추가  
 ![screenshot 2016-12-05 23 57 39](https://cloud.githubusercontent.com/assets/304682/20889511/a19bbd0c-bb46-11e6-9116-7bac959e421b.png)  
 ![screenshot 2016-12-05 23 58 51](https://cloud.githubusercontent.com/assets/304682/20889566/ca89e6ee-bb46-11e6-963a-834b2905ab2c.png)
-> app.modules.ts 의 declarations 항목에 HelloWorldComponent 를 추가해야 함.
+> app.modules.ts 의 declarations 항목에 HelloWorldComponent 를 추가해야 함.  
+-----  지금 까지는 static한 데이터만 화면에 표시하는 예제였음. 이제 변수의 정보를 화면에 출력하는 예제 ----
+
+* `ng generate component user-item` 새로운 component 를 만듬.  
+![screenshot 2016-12-06 22 39 29](https://cloud.githubusercontent.com/assets/304682/20927481/2589de82-bc05-11e6-8d9e-fd2104e41af4.png)
+* 새로운 컴포넌트 UI 가 화면에 표시되도록 `app.component.html`에 추가   
+![screenshot 2016-12-06 22 40 10](https://cloud.githubusercontent.com/assets/304682/20927485/31b0c676-bc05-11e6-868c-549e8cb6b42e.png)
+* 이제 `user-item.component.ts`에 변수를 추가  
+![screenshot 2016-12-06 22 40 48](https://cloud.githubusercontent.com/assets/304682/20927506/4ada5996-bc05-11e6-8a94-2fd42ff95e36.png)
+* 변수의 값이 화면에 표시될 수 있도록 .html 에 다음과 같은 syntax를 사용  
+![screenshot 2016-12-06 22 41 12](https://cloud.githubusercontent.com/assets/304682/20927535/7381a570-bc05-11e6-9ac9-fb70ced1ef69.png)
+
+> 앞으로 `{{ }}`, `( )`등의 syntax가 나오는데 여기서는 일단 component 의 변수를 화면에 표시할 수 있는 `{{ }}`를 익힌다.
+
+![screenshot 2016-12-06 22 46 01](https://cloud.githubusercontent.com/assets/304682/20927626/c711af32-bc05-11e6-8015-2899e244d914.png)
+
+
 
 ### 두번째 예제 
 
