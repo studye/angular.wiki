@@ -68,6 +68,20 @@ ng new angular2_hello_world
 ![screenshot 2016-12-06 22 46 01](https://cloud.githubusercontent.com/assets/304682/20927626/c711af32-bc05-11e6-8015-2899e244d914.png)
 
 
+--------------- 다음 예제는 배열 정보를 화면에 표시하는 예제 ------------
+* `ng generate component user-list` 로 component를 추가한다.   
+![screenshot 2016-12-06 22 52 04](https://cloud.githubusercontent.com/assets/304682/20927939/fce6f080-bc06-11e6-9f14-2101b4deed47.png)
+* 화면에 표시되도록 역시나 `app.component.html`에 태그를 추가해 준다.  
+![screenshot 2016-12-06 22 52 32](https://cloud.githubusercontent.com/assets/304682/20927953/097c5c40-bc07-11e6-8c3a-1247113053fb.png)
+* `user-list.component.ts`에 배열 정보를 추가한다.  
+![screenshot 2016-12-06 22 53 34](https://cloud.githubusercontent.com/assets/304682/20927981/21827176-bc07-11e6-854c-6dfda99be89b.png)
+* 이제 이 배열 정보를 화면에 표시하기 위해 `*ngFor`(directive)를 사용한다. angular1의 ng-repeat와 같다.  
+![screenshot 2016-12-06 22 54 25](https://cloud.githubusercontent.com/assets/304682/20928006/35bf8098-bc07-11e6-9ada-442412efa36f.png)
+* 화면에 잘 표시하는 것을 볼 수 있다.  
+![screenshot 2016-12-06 22 54 33](https://cloud.githubusercontent.com/assets/304682/20928060/666e6ace-bc07-11e6-9c2e-0647fc39cc5e.png)
+
+------------------- 다음으로 Component 간 데이터를 전달하는 방법을 ---------------------
+
 
 ### 두번째 예제 
 
