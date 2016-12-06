@@ -96,7 +96,8 @@ ng new angular2_hello_world
 * parent 로 부터 받은 name 값을 잘 표시하는 것을 볼 수 있다.  
 ![screenshot 2016-12-06 23 08 07](https://cloud.githubusercontent.com/assets/304682/20928476/63cf0182-bc09-11e6-9353-7934c3623c95.png)
 
-
+### bootstraping + NgModule
+* main.ts + app.module.ts 에서 확인
 
 ### 두번째 예제 
 
