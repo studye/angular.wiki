@@ -82,6 +82,21 @@ ng new angular2_hello_world
 
 ------------------- 다음으로 Component 간 데이터를 전달하는 방법을 ---------------------
 
+* 앞서 user-item component와 user-list component를 만들었다.
+* 이제 user-list의 정보를 user-item에 전달해 표시할 수 있도록 구조를 변경해 보자.
+* 이는 dom 구조 상 user-list와 user-item는 parent-child 구조가 됨을 알 수 있다.
+* 그러면 user-list에서 user-item으로 데이터는 어떻게 전달할 수 있을까?
+* 먼저 `app.component.html`에서 `app-user-item` 삭제  
+![screenshot 2016-12-06 23 06 09](https://cloud.githubusercontent.com/assets/304682/20928374/e72e0448-bc08-11e6-8350-f6f0c26b111e.png)
+* 삭제한 `app-user-item`을 `user-list-component.html`에 적용 
+![screenshot 2016-12-06 23 07 40](https://cloud.githubusercontent.com/assets/304682/20928399/00c1ebc2-bc09-11e6-8319-a03829200dfe.png)
+* 이때 변수의 전달은 `[ ]` syntax를 이용하여 할 수 있다.
+* 이제 `name`의 값을 parent 로 부터 받는 값임을 표시하기 위해 다음과 같이 `Input()` decorator을 적용한다.  
+![screenshot 2016-12-06 23 10 41](https://cloud.githubusercontent.com/assets/304682/20928450/3b91ad46-bc09-11e6-8c81-f2f1de005930.png)
+* parent 로 부터 받은 name 값을 잘 표시하는 것을 볼 수 있다.  
+![screenshot 2016-12-06 23 08 07](https://cloud.githubusercontent.com/assets/304682/20928476/63cf0182-bc09-11e6-9353-7934c3623c95.png)
+
+
 
 ### 두번째 예제 
 
