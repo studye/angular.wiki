@@ -37,11 +37,20 @@ npm install -g angular-cli@1.0.0-beta.22-1
 > `ng` 명령은 angular-cli의 command 명령이다.
 
 `ng new` 명령을 이용해 프로젝트를 생성하면 다음과 같은 구조로 프로젝트를 생성해준다.
-![screenshot 2016-11-28 23 24 48](https://cloud.githubusercontent.com/assets/304682/20888383/0373694e-bb42-11e6-8152-4d745e9e763b.png)
-* `npm install` 로 package.json의 모듈을 설치한 후  
-* 진입점인 src/index.html  
+![screenshot 2016-11-28 23 24 48](https://cloud.githubusercontent.com/assets/304682/20888383/0373694e-bb42-11e6-8152-4d745e9e763b.png)  
+
+`npm install`로 package.json의 모듈을 먼저 설치해 준다.  
+프로젝트의 첫 화면은 `src`폴더 및의 `index.html` 파일이다. 
+파일을 열어보면 다음과 같은 소스를 확인 할 수 있다.  
 ![screenshot 2016-11-28 23 33 08](https://cloud.githubusercontent.com/assets/304682/20888430/4a6267b0-bb42-11e6-8c76-2a4e5116044c.png)
-* `ng serve` 로 서버를 실행 시킴 ( http://localhost:4200 )  
+눈에 띄는 것은 `app-root` 라는 태그인데 이것이 angular의 component 이다.
+
+>include하는 js, css등이 하나도 없다.  
+이는 빌드시 자동으로 삽입된다.( webpack에 의해... )
+
+`ng serve` 로 소스를 빌드하고 서버를 실행 시킬 수 있다.
+> `http://localhost:4200`로 페이지를 열어 볼 수 있다. 
+
 ![screenshot 2016-12-05 23 29 49](https://cloud.githubusercontent.com/assets/304682/20888527/be7d7d7e-bb42-11e6-99ea-894788dcc177.png)
 
 여기까지 따라하면 angular-cli를 이용해 프로젝트를 생성하고 angular2 web application을 한번 띄어 봐 본 것.
