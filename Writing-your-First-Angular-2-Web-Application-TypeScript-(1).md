@@ -118,7 +118,7 @@ angular2의 component는 다음과 같은 파일들로 구성된다.( html, css,
 
 화면을 다시 살펴보면 Component에서 정의한 `name`변수의 값이 화면에 표시되고 있음을 확인할 수 있다. 
 ![screenshot 2016-12-06 22 46 01](https://cloud.githubusercontent.com/assets/304682/20927626/c711af32-bc05-11e6-8015-2899e244d914.png)  
-즉, `[ ]`를 이용하면 Component 변수의 값을 `.html` 과 연동하여 화면에 표시 할 수 있다.
+즉, `{{ }}`를 이용하면 Component 변수의 값을 `.html` 과 연동하여 화면에 표시 할 수 있다.
 
 ***
 
@@ -147,19 +147,36 @@ angular2의 component는 다음과 같은 파일들로 구성된다.( html, css,
 
 #### Component 간 데이터를 전달하는 방법을 알아보자.
 
-* 앞서 user-item component와 user-list component를 만들었다.
-* 이제 user-list의 정보를 user-item에 전달해 표시할 수 있도록 구조를 변경해 보자.
-* 이는 dom 구조 상 user-list와 user-item는 parent-child 구조가 됨을 알 수 있다.
-* 그러면 user-list에서 user-item으로 데이터는 어떻게 전달할 수 있을까?
-* 먼저 `app.component.html`에서 `app-user-item` 삭제  
+앞서 두 개의 component를 만들었다. `user-list-component 와 user-item-component`  
+이제 `user-list-component`의 값을 `user-item-component`에 전달하여 표시할 수 있도록 수정해 보자.
+
+대략 아래와 같은 구조를 만들다고 생각하면 된다.
+```` html
+ <user-list>
+    <user-item></user-item>
+    <user-item></user-item>
+    <user-item></user-item>
+    ...
+ </user-lit>
+````
+
+먼저 `app.component.html`에서 `app-user-item` 삭제한다.  
 ![screenshot 2016-12-06 23 06 09](https://cloud.githubusercontent.com/assets/304682/20928374/e72e0448-bc08-11e6-8350-f6f0c26b111e.png)
-* 삭제한 `app-user-item`을 `user-list-component.html`에 적용 
+
+삭제한 `app-user-item`을 `user-list-component.html`에 넣어보자. 
+`li` 태그에 적용한 `*ngFor` directive를 `user-list`에 동일하게 적용한다.    
+이때 `user-list`가 `names` 배열의 각 값을 전달하기 위해 `[ ]`를 사용한다.(angular1과 유사하다)   
 ![screenshot 2016-12-06 23 07 40](https://cloud.githubusercontent.com/assets/304682/20928399/00c1ebc2-bc09-11e6-8319-a03829200dfe.png)
-* 이때 변수의 전달은 `[ ]` syntax를 이용하여 할 수 있다.
-* 이제 `name`의 값을 parent 로 부터 받는 값임을 표시하기 위해 다음과 같이 `Input()` decorator을 적용한다.  
+
+이제 `user-list`는 값을 `user-item`에 전달하였고 `user-item`은 이 값을 받을 수 있도록 소스를 수정해야 한다.
+이를 위해 사용하는 것이 `Input()` decorator 이다.  
+`name` 변수를 선언하고 `Input()` decorator를 적용하여 외부로 부터 값을 전달 받는 변수임을 지정해 준다.  
 ![screenshot 2016-12-06 23 10 41](https://cloud.githubusercontent.com/assets/304682/20928450/3b91ad46-bc09-11e6-8c81-f2f1de005930.png)
-* parent 로 부터 받은 name 값을 잘 표시하는 것을 볼 수 있다.  
+
+angular에서는 이렇게 component 간에 데이터를 전달 할 수 있다.
 ![screenshot 2016-12-06 23 08 07](https://cloud.githubusercontent.com/assets/304682/20928476/63cf0182-bc09-11e6-9353-7934c3623c95.png)
 
-### bootstraping + NgModule
+***
+
+#### bootstraping + NgModule
 * main.ts + app.module.ts 에서 확인
