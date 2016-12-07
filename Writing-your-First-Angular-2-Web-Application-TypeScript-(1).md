@@ -53,6 +53,8 @@ npm install -g angular-cli@1.0.0-beta.22-1
 
 ![screenshot 2016-12-05 23 29 49](https://cloud.githubusercontent.com/assets/304682/20888527/be7d7d7e-bb42-11e6-99ea-894788dcc177.png)
 
+***
+
 #### Component를 만들어 보자.
 
 이제 간단한 component를 하나 추가해 보자.  
@@ -63,6 +65,7 @@ angular-cli의 도움을 받아 component 를 하나 추가한다.
 angular2의 component는 다음과 같은 파일들로 구성된다.( html, css, ts, + test )  
 ![screenshot 2016-11-28 23 42 04](https://cloud.githubusercontent.com/assets/304682/20889116/1c6af6ee-bb45-11e6-80d7-6c77c77af903.png)  
 > 물론 .html, .css 는  .ts 내부에 넣을 수도 있다.
+
 ![screenshot 2016-11-28 23 42 25](https://cloud.githubusercontent.com/assets/304682/20889149/403c29f8-bb45-11e6-9ee1-1219010ce0d9.png)
 
 `hello-world.component.ts` 파일을 열어보면 component를 다음과 같이 정의하고 있다.  
@@ -92,6 +95,8 @@ angular2의 component는 다음과 같은 파일들로 구성된다.( html, css,
 ![screenshot 2016-12-05 23 58 51](https://cloud.githubusercontent.com/assets/304682/20889566/ca89e6ee-bb46-11e6-963a-834b2905ab2c.png)
 > `hello-world works!`는 `hello-world.component.html` 의 내용이다.
 
+***
+
 #### Component 가 가진 변수의 값을 화면에 표시해 보자.
 
 다시 angular-cli의 도움을 받아 새로운 component를 하나 생성한다. 
@@ -115,6 +120,8 @@ angular2의 component는 다음과 같은 파일들로 구성된다.( html, css,
 ![screenshot 2016-12-06 22 46 01](https://cloud.githubusercontent.com/assets/304682/20927626/c711af32-bc05-11e6-8015-2899e244d914.png)  
 즉, `[ ]`를 이용하면 Component 변수의 값을 `.html` 과 연동하여 화면에 표시 할 수 있다.
 
+***
+
 #### Component에 배열을 추가하고 이를 화면에 표시해 보자.
 
 새로운 component를 추가한다.  
@@ -135,6 +142,8 @@ angular2의 component는 다음과 같은 파일들로 구성된다.( html, css,
 화면에 배열 정보가 잘 표시되는 것을 확인 할 수 있다.  
 그다지 어려운 내용은 없다.  
 ![screenshot 2016-12-06 22 54 33](https://cloud.githubusercontent.com/assets/304682/20928060/666e6ace-bc07-11e6-9c2e-0647fc39cc5e.png)
+
+***
 
 #### Component 간 데이터를 전달하는 방법을 알아보자.
 
