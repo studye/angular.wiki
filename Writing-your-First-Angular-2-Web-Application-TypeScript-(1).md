@@ -95,6 +95,7 @@ angular2의 component는 다음과 같은 파일들로 구성된다.( html, css,
 #### Component 가 가진 변수의 값을 화면에 표시해 보자.
 
 다시 angular-cli의 도움을 받아 새로운 component를 하나 생성한다. 
+
 `ng generate component user-item`  
 
 ![screenshot 2016-12-06 22 39 29](https://cloud.githubusercontent.com/assets/304682/20927481/2589de82-bc05-11e6-8d9e-fd2104e41af4.png)
