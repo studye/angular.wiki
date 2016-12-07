@@ -94,23 +94,33 @@ angular2의 component는 다음과 같은 파일들로 구성된다.( html, css,
 
 #### Component 가 가진 변수의 값을 화면에 표시해 보자.
 
-* `ng generate component user-item` 새로운 component 를 만듬.  
+다시 angular-cli의 도움을 받아 새로운 component를 하나 생성한다. 
+`ng generate component user-item`  
+
 ![screenshot 2016-12-06 22 39 29](https://cloud.githubusercontent.com/assets/304682/20927481/2589de82-bc05-11e6-8d9e-fd2104e41af4.png)
-* 새로운 컴포넌트 UI 가 화면에 표시되도록 `app.component.html`에 추가   
+
+이 역시 화면에 표시되도록 `app.component.html`에 추가한다.  
 ![screenshot 2016-12-06 22 40 10](https://cloud.githubusercontent.com/assets/304682/20927485/31b0c676-bc05-11e6-868c-549e8cb6b42e.png)
-* 이제 `user-item.component.ts`에 변수를 추가  
+
+이제 `user-item.component.ts` 파일을 열고 다음과 같이 변수를 하나 추가해 보자.  
 ![screenshot 2016-12-06 22 40 48](https://cloud.githubusercontent.com/assets/304682/20927506/4ada5996-bc05-11e6-8a94-2fd42ff95e36.png)
-* 변수의 값이 화면에 표시될 수 있도록 .html 에 다음과 같은 syntax를 사용  
+
+변수의 값이 화면에 표시될 수 있도록 `.html` 파일을 다음과 같이 수정한다.
 ![screenshot 2016-12-06 22 41 12](https://cloud.githubusercontent.com/assets/304682/20927535/7381a570-bc05-11e6-9ac9-fb70ced1ef69.png)
 
-> 앞으로 `{{ }}`, `( )`등의 syntax가 나오는데 여기서는 일단 component 의 변수를 화면에 표시할 수 있는 `{{ }}`를 익힌다.
+> 앞으로 `{{ }}`, `( )`, `[ ]`등의 syntax가 나오는데 여기서는 일단 component 의 변수를 화면에 표시할 수 있는 `{{ }}`를 익힌다.
 
-![screenshot 2016-12-06 22 46 01](https://cloud.githubusercontent.com/assets/304682/20927626/c711af32-bc05-11e6-8015-2899e244d914.png)
+화면을 다시 살펴보면 Component에서 정의한 `name`변수의 값이 화면에 표시되고 있음을 확인할 수 있다. 
+![screenshot 2016-12-06 22 46 01](https://cloud.githubusercontent.com/assets/304682/20927626/c711af32-bc05-11e6-8015-2899e244d914.png)  
+즉, `[ ]`를 이용하면 Component 변수의 값을 `.html` 과 연동하여 화면에 표시 할 수 있다.
 
+#### Component에 배열을 추가하고 이를 화면에 표시해 보자.
 
---------------- 다음 예제는 배열 정보를 화면에 표시하는 예제 ------------
-* `ng generate component user-list` 로 component를 추가한다.   
+새로운 component를 추가한다.  
+`ng generate component user-list`  
+
 ![screenshot 2016-12-06 22 52 04](https://cloud.githubusercontent.com/assets/304682/20927939/fce6f080-bc06-11e6-9f14-2101b4deed47.png)
+
 * 화면에 표시되도록 역시나 `app.component.html`에 태그를 추가해 준다.  
 ![screenshot 2016-12-06 22 52 32](https://cloud.githubusercontent.com/assets/304682/20927953/097c5c40-bc07-11e6-8c3a-1247113053fb.png)
 * `user-list.component.ts`에 배열 정보를 추가한다.  
