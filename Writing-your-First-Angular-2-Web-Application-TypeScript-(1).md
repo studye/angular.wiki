@@ -179,4 +179,4 @@ angular에서는 이렇게 component 간에 데이터를 전달 할 수 있다.
 ***
 
 #### bootstraping + NgModule
-* main.ts + app.module.ts 에서 확인
+이 부분은 뒤에 NgModules 발표자에게 넘김.
