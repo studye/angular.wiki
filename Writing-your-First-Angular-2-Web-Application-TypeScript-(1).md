@@ -55,32 +55,42 @@ npm install -g angular-cli@1.0.0-beta.22-1
 
 #### Component 생성
 
-이제 간단한 component를 하나 추가해 보자.
+이제 간단한 component를 하나 추가해 보자.  
 angular-cli의 도움을 받아 component 를 하나 추가한다.  
 
 `ng generate component hello-world`  
 
-angular2의 component는 다음과 같은 파일들로 구성된다.( html, css, js, + test )  
+angular2의 component는 다음과 같은 파일들로 구성된다.( html, css, ts, + test )  
 ![screenshot 2016-11-28 23 42 04](https://cloud.githubusercontent.com/assets/304682/20889116/1c6af6ee-bb45-11e6-80d7-6c77c77af903.png)  
-> 물론 .html, .css 는  .js 내부에 넣을 수도 있다.
-
+> 물론 .html, .css 는  .ts 내부에 넣을 수도 있다.
 ![screenshot 2016-11-28 23 42 25](https://cloud.githubusercontent.com/assets/304682/20889149/403c29f8-bb45-11e6-9ee1-1219010ce0d9.png)
-* 중요 소스인 .ts를 봐 보면   
+
+`hello-world.component.ts` 파일을 열어보면 component를 다음과 같이 정의하고 있다.  
 ![screenshot 2016-11-28 23 42 56](https://cloud.githubusercontent.com/assets/304682/20889242/976077b6-bb45-11e6-99ab-1d62a4351ee4.png)
-* 먼저 `@angular/core` 를 import 하는 것을 볼 수 있음.
-* `./node_module/@angular/core` 안의...
-* Component는 일반적으로 두 영역으로 나눠서 볼 수 있음
+
+간단히 설명하면 
+* Component 를 사용하기 위해 `@angular/core`를 import 한다.
+  * `./node_module/@angular/core` 안의...
+* Component는 일반적으로 두 영역으로 나눠어져 있다.
   * Component Annotation (Decorator)
   * Component class  
-* Annotation 은 metadata를 설정하는 부분임.
+* Annotation 은 metadata를 설정하는 부분으로 component의 여러 정보를 정의하는 부분이다.
   * selector
   * templateUrl or template
   * styleUrls or style ( style 부분이 기존과 좀 다른게 동작함. style-encapsulation )
-* 추가한 component 가 화면에 표시될 수 있도록 추가  
+  * 이 밖에도 설정할 수 있는 다양한 값들이 있다.  
+
+> Component를 추가하고 이를 사용하려면 app.module.ts에 이 component를 등록해 줘야하는데  
+`ng`를 통해 component를 생성하면 이 작업을 대신해준다.  
+`app.module.ts` 를 열어보면 `NgModule.declarations`부분에 `HelloWorldComponent`가 추가 된 것을 볼 수 있다.
+`NgModule`과 `declarations`는 앞으로 차차 설명이 나온다.
+
+새롭게 추가한 component를 화면에 표시할 수 있도록 html에 추가한다.  
 ![screenshot 2016-12-05 23 57 39](https://cloud.githubusercontent.com/assets/304682/20889511/a19bbd0c-bb46-11e6-9116-7bac959e421b.png)  
+웹 페이지를 다시 살펴보면 추가한 component가 화면에 표시됨을 할 수 있다.
 ![screenshot 2016-12-05 23 58 51](https://cloud.githubusercontent.com/assets/304682/20889566/ca89e6ee-bb46-11e6-963a-834b2905ab2c.png)
-> app.modules.ts 의 declarations 항목에 HelloWorldComponent 를 추가해야 함.  
------  지금 까지는 static한 데이터만 화면에 표시하는 예제였음. 이제 변수의 정보를 화면에 출력하는 예제 ----
+> `hello-world works!`는 `hello-world.component.html` 의 내용이다.
+
 
 * `ng generate component user-item` 새로운 component 를 만듬.  
 ![screenshot 2016-12-06 22 39 29](https://cloud.githubusercontent.com/assets/304682/20927481/2589de82-bc05-11e6-8d9e-fd2104e41af4.png)
