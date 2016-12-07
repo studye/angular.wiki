@@ -8,17 +8,33 @@ angular2 을 사용했을 때의 소스 구조와 문법 형식을 간단하게�
 이는 angular-cli의 버젼에 따른 차이이다.  
 참고로 angular-cli의 scaffolding 구조는 기본적으로 angular.io/docs 에 소개된 예제의 구조를 따르고 있다.
 
-### 첫번째 예제
+***
 
-* 설치 
+예제를 진행하기 앞서 다음과 같이 typescript와 angular-cli를 미리 설치해 두자.
 ```` javascript
 // typscript 설치
 npm install -g typescript  
-// angular-cli 설치 
-npm install -g angular-cli@1.0.0-beta.21
-// angular-cli를 이용한 프로젝트 생성  
-ng new angular2_hello_world
+// angular-cli 설치   
+// angular-cli는 빠르게 버젼업 되고 있기 때문에 문서 작성시의 버젼과 현재 버젼이 다를 수 있다.
+npm install -g angular-cli@1.0.0-beta.22-1
 ````
+
+***
+
+### 첫번째 예제
+
+첫 번째 예제는 다음과 같은 내용을 소개하고 있다.  
+이를 잘 유념하고 예제를 살펴보자.  
+* static 정보를 표시하는 기본적인 구조
+* 변수의 값을 화면에 표시하는 방법
+* component의 hierarchy를 구성하고 값을 전달하는 방법
+
+#### 설치 
+
+// angular-cli를 이용한 프로젝트 생성  
+`ng new angular2_hello_world`
+
+
 * ng new를 이용한 프로젝트 생성시의 구조  
 ![screenshot 2016-11-28 23 24 48](https://cloud.githubusercontent.com/assets/304682/20888383/0373694e-bb42-11e6-8152-4d745e9e763b.png)
 * `npm install` 로 package.json의 모듈을 설치한 후  
