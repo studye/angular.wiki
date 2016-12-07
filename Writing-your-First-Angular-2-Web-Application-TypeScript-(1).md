@@ -122,16 +122,21 @@ angular2의 component는 다음과 같은 파일들로 구성된다.( html, css,
 
 ![screenshot 2016-12-06 22 52 04](https://cloud.githubusercontent.com/assets/304682/20927939/fce6f080-bc06-11e6-9f14-2101b4deed47.png)
 
-* 화면에 표시되도록 역시나 `app.component.html`에 태그를 추가해 준다.  
+화면에 표시되도록 `app.component.html`에 태그를 추가해 준다.   
 ![screenshot 2016-12-06 22 52 32](https://cloud.githubusercontent.com/assets/304682/20927953/097c5c40-bc07-11e6-8c3a-1247113053fb.png)
-* `user-list.component.ts`에 배열 정보를 추가한다.  
+
+`user-list.component.ts`에 string type의 배열 변수를 선언한다.
 ![screenshot 2016-12-06 22 53 34](https://cloud.githubusercontent.com/assets/304682/20927981/21827176-bc07-11e6-854c-6dfda99be89b.png)
-* 이제 이 배열 정보를 화면에 표시하기 위해 `*ngFor`(directive)를 사용한다. angular1의 ng-repeat와 같다.  
+
+배열을 화면에 표시할 때는 `*ngFor`(directive)를 사용한다.  
+이는 angular1의 ng-repeat와 같다.  
 ![screenshot 2016-12-06 22 54 25](https://cloud.githubusercontent.com/assets/304682/20928006/35bf8098-bc07-11e6-9ada-442412efa36f.png)
-* 화면에 잘 표시하는 것을 볼 수 있다.  
+
+화면에 배열 정보가 잘 표시되는 것을 확인 할 수 있다.  
+그다지 어려운 내용은 없다.  
 ![screenshot 2016-12-06 22 54 33](https://cloud.githubusercontent.com/assets/304682/20928060/666e6ace-bc07-11e6-9c2e-0647fc39cc5e.png)
 
-------------------- 다음으로 Component 간 데이터를 전달하는 방법을 ---------------------
+#### Component 간 데이터를 전달하는 방법을 알아보자.
 
 * 앞서 user-item component와 user-list component를 만들었다.
 * 이제 user-list의 정보를 user-item에 전달해 표시할 수 있도록 구조를 변경해 보자.
