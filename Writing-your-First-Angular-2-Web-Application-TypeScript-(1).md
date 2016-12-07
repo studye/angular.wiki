@@ -29,13 +29,14 @@ npm install -g angular-cli@1.0.0-beta.22-1
 * 변수의 값을 화면에 표시하는 방법
 * component의 hierarchy를 구성하고 값을 전달하는 방법
 
-#### 설치 
+#### 프로젝트 생성  
 
-// angular-cli를 이용한 프로젝트 생성  
-`ng new angular2_hello_world`
+먼저 angular-cli를 이용하여 새로운 프로젝트 생성한다.    
+`ng new angular2_hello_world`  
 
+> `ng` 명령은 angular-cli의 command 명령이다.
 
-* ng new를 이용한 프로젝트 생성시의 구조  
+`ng new` 명령을 이용해 프로젝트를 생성하면 다음과 같은 구조로 프로젝트를 생성해준다.
 ![screenshot 2016-11-28 23 24 48](https://cloud.githubusercontent.com/assets/304682/20888383/0373694e-bb42-11e6-8152-4d745e9e763b.png)
 * `npm install` 로 package.json의 모듈을 설치한 후  
 * 진입점인 src/index.html  
