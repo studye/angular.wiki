@@ -43,7 +43,7 @@ npm install -g angular-cli@1.0.0-beta.22-1
 프로젝트의 첫 화면은 `src`폴더 및의 `index.html` 파일이다.   
 파일을 열어보면 다음과 같은 소스를 확인 할 수 있다.  
 ![screenshot 2016-11-28 23 33 08](https://cloud.githubusercontent.com/assets/304682/20888430/4a6267b0-bb42-11e6-8c76-2a4e5116044c.png)  
-눈에 띄는 것은 `app-root` 라는 태그인데 이것이 angular의 component 이다.
+눈에 띄는 것은 `app-root` 라는 태그인데 이것이 angular2의 component 이다.
 
 >include하는 js, css등이 하나도 없다.  
 이는 빌드시 자동으로 삽입된다.( webpack에 의해... )
@@ -53,13 +53,17 @@ npm install -g angular-cli@1.0.0-beta.22-1
 
 ![screenshot 2016-12-05 23 29 49](https://cloud.githubusercontent.com/assets/304682/20888527/be7d7d7e-bb42-11e6-99ea-894788dcc177.png)
 
-여기까지 따라하면 angular-cli를 이용해 프로젝트를 생성하고 angular2 web application을 한번 띄어 봐 본 것.
-> ng serve 에서 tsc 빌드 등의 처리가 모두 수행 됨.
+#### Component 생성
 
-* 이제 angular의 기본 구성 요소인 component를 생성.
-* `ng generate component hello-world`  
-* 일반적으로 우리가 생각하는 UI Component가 가질만한 요소들의 파일들이 생성됨. ( html, css, js, + test )
+이제 간단한 component를 하나 추가해 보자.
+angular-cli의 도움을 받아 component 를 하나 추가한다.  
+
+`ng generate component hello-world`  
+
+angular2의 component는 다음과 같은 파일들로 구성된다.( html, css, js, + test )  
 ![screenshot 2016-11-28 23 42 04](https://cloud.githubusercontent.com/assets/304682/20889116/1c6af6ee-bb45-11e6-80d7-6c77c77af903.png)  
+> 물론 .html, .css 는  .js 내부에 넣을 수도 있다.
+
 ![screenshot 2016-11-28 23 42 25](https://cloud.githubusercontent.com/assets/304682/20889149/403c29f8-bb45-11e6-9ee1-1219010ce0d9.png)
 * 중요 소스인 .ts를 봐 보면   
 ![screenshot 2016-11-28 23 42 56](https://cloud.githubusercontent.com/assets/304682/20889242/976077b6-bb45-11e6-99ab-1d62a4351ee4.png)
