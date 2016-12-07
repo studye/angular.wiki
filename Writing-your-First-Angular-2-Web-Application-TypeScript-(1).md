@@ -40,9 +40,9 @@ npm install -g angular-cli@1.0.0-beta.22-1
 ![screenshot 2016-11-28 23 24 48](https://cloud.githubusercontent.com/assets/304682/20888383/0373694e-bb42-11e6-8152-4d745e9e763b.png)  
 
 `npm install`로 package.json의 모듈을 먼저 설치해 준다.  
-프로젝트의 첫 화면은 `src`폴더 및의 `index.html` 파일이다. 
+프로젝트의 첫 화면은 `src`폴더 및의 `index.html` 파일이다.   
 파일을 열어보면 다음과 같은 소스를 확인 할 수 있다.  
-![screenshot 2016-11-28 23 33 08](https://cloud.githubusercontent.com/assets/304682/20888430/4a6267b0-bb42-11e6-8c76-2a4e5116044c.png)
+![screenshot 2016-11-28 23 33 08](https://cloud.githubusercontent.com/assets/304682/20888430/4a6267b0-bb42-11e6-8c76-2a4e5116044c.png)  
 눈에 띄는 것은 `app-root` 라는 태그인데 이것이 angular의 component 이다.
 
 >include하는 js, css등이 하나도 없다.  
