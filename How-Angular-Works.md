@@ -14,3 +14,4 @@
 이 root component가 app의 bootstrap이 시작되는 지점이다.
 
 ## Inventory 관리 app. (예제)
+![App sketch](./img/02-001.png)
