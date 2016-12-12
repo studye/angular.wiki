@@ -88,5 +88,30 @@ Model 코드는 Angular 에서 공식적으로 지정된 형식은 없다. 따�
       a. `inputs` 옵션 - app에서 `[productList]="products"`으로 주면 app에서는 `products`를 들고 있으며 `products-list`에서는 이를 인풋으로 받아서 인스턴스의 변수 `productList`고 받아 들고 있게 된다. (class에서 명시적으로 선언은 해줘야 함)
       b. `inputs` 옵션 대신에 1장에서처럼 `@Input()` 어노테이션을 사용해도 된다.
       c. `outputs` 옵션은 일반적인 `(on이벤트)="이벤트핸들러"에서 built-in 이벤트가 아닌 커스텀 이벤트를 사용할 때 유용하다
-      d. 
-1. 이번에는 `products-list`에 `product
+      d. 커스텀 이벤트는 `Event Emitter`와 `observer`패턴을 사용하여 생성한다.![](https://cloud.githubusercontent.com/assets/1003395/21085475/fa207b66-c055-11e6-91b4-d4fd6858fb37.png)![](https://cloud.githubusercontent.com/assets/1003395/21085476/fa52475e-c055-11e6-97d3-afe87be74623.png)
+    - `products-list`의 controller 작성 - inputs로 받은 product 어레이를 사용하도록, 커스텀 이벤트 핸들러를 사용하도록.
+1. 이번에는 `products-list`에 `product-row` 컴포넌트를 사용하도록 수정
+  * `products-list`의 템플릿 업데이트 (*ngFor 사용)
+    - `<product-row `
+    - `  *ngFor="let myProduct of productList" `
+    - `  [product]="myProduct" `
+    - `  (click)='clicked(myProduct)' //이벤트 핸들러에 클릭된 product를 전달하는 것에 주의`
+    - `  [class.selected]="isSelected(myProduct)"> //isSelected메서드가 true일때 class에 "selected" 추가`
+    - `</product-row>`
+    - ![](https://cloud.githubusercontent.com/assets/1003395/21086333/e74b5aac-c05e-11e6-8cdc-c5b037bdda60.png)
+  * `product-row` 컴포넌트
+    - `productImage`, `priceDisplay`, `ProductDepartment` 컴포넌트 사용
+      - `<div class="product-department">`
+      - `  <span *ngFor="let name of product.department; let i=index"> // index의 사용에 주목`
+      - `    <a href="#">{{ name }}</a>`
+      - `    <span>{{i < (product.department.length-1) ? '>' : ''}}</span>`
+      - `  </span>`
+      - `</div>`
+1. NgModule에 사용되는 Component 선언 (ng1에서는 global이었던 것들을 App에서 사용되는 component들을 Module에 선언함)
+  * ![](https://cloud.githubusercontent.com/assets/1003395/21086590/3979717c-c061-11e6-8e70-2491b1f0f55c.png)
+  * app에서 사용되는 컴포넌트들은 모듈에 선언되어야 할 뿐 아니라 접근이 가능해야 한다. (앱에서 import해주거나 앱내에 정의되어야 한다.)
+
+### Data Architecture
+ng1과 달리 특정한 architecture를 (예: two-way binding) 강제하지 않는다. 원하는 대로 구현할 수 있지만, React와 같이 one-way binding을 권장하고 있다. 가장 많이 사용되는 것들은
+1. Observer 패턴 (RxJS 같은)
+2. Flux
