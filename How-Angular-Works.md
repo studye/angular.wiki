@@ -26,6 +26,67 @@
 
 
 추가적으로 재고 component도 아래와 같이 쪼개어볼 수 있다.
+
 1. 상품 이미지 component ![image](https://cloud.githubusercontent.com/assets/1003395/21078363/98e0665a-bfaf-11e6-9dc9-ff49b223b2cf.png)
 1. 가격 component (전세계 대응?) ![price](https://cloud.githubusercontent.com/assets/1003395/21078365/98e30b76-bfaf-11e6-8a70-13bbcede94ae.png)
 1. 상품 카테고리 component ![department](https://cloud.githubusercontent.com/assets/1003395/21078364/98e1798c-bfaf-11e6-9c5e-1eff32ac6562.png)
+
+이 Application을 위에서 정의한대로 component의 tree로 나타내면 다음과 같다
+![app tree](https://cloud.githubusercontent.com/assets/1003395/21078381/40087800-bfb0-11e6-86dd-dc163a8aeed0.png)
+
+
+이제 이 설계대로 다음과 같은 App을 만들어 보자.
+![inventory management application](https://cloud.githubusercontent.com/assets/1003395/21078387/6f1ce2d4-bfb0-11e6-9407-12df92ac360b.png)
+
+
+## Code
+
+### Model
+``` javascript
+18 /**
+19  * Provides a `Product` object
+20  */
+21 class Product {
+22   constructor(
+23     public sku: string,
+24     public name: string,
+25     public imageUrl: string,
+26     public department: string[],
+27     public price: number) {
+28   }
+29 }
+```
+Model 코드는 Angular 에서 공식적으로 지정된 형식은 없다. 따라서 `ng generate` 같은 방식으로 생성하는 것이 아니라 ES6의 Class 등을 활용해서 model을 작성하고 ng component에서 수동으로 `import`하는 것을 잊지 말자.
+
+### Component
+앵귤러로 Application을 만들 때에는, 마크업을 위와 같이 component로 분해하여 작업하도록 하자. 하나의 Component는 아래와 같이 세 부분으로 이루어져 있다.
+
+1. Component Annotation - `@Component` : selector나 template 등 선언. `*.ts` 파일에 정의됨
+1. View - 실제 DOM 태그. `*.html` 파일
+1. Controller - `Class` 로 해당 component 의 로직 구현. `*.ts` 파일에 정의됨
+
+> SKU란 'Stock Keeping Unit'의 약어로 개별적인 상품에 대해 재고 관리 목적으로 추적이 용이하도록 하기 위해 사용되는 식별 관리 코드. 문자와 숫자 등 기호 등을 통해 8자리로 표기하고 있습니다. SKU는 제품의 모든 정보를 집약하고 있습니다.
+
+### 앱을 맹글자!
+이런 앱을 만들 때, 이런 순서를 이 책은 제안하고 있다. (1장에서 본 내용과 동일) 나같으면 최하위 component부터 구현해가면서 올라갈 것 같은데, (bread crumb -> product -> productslist) 이 책은 top down으로 전체 앱을 구현하면서 하위 component로 쪼개는 방식을 소개하고 있다.
+
+1. model 생성
+1. component의 `constructor`에서 `this.product`에 `new Product`하여 모델을 생성/할당
+1. 임시로 component의 `template`에 직접 돔을 설정하고 `{{ product.name }}`등을 선언하여 브라우저에서 확인 (template binding)
+1. 이제 여러 product를 보이게... `products: Product[];`로 앱의 멤버를 바꾸고, `constructor`에서 배열로 생성
+1. 왜 지금 이 단계에 하는지는 모르겠지만, 상품이 선택됐을 때의 이벤트 핸들러 메소드를 작성 `productWasSelected`
+1. 위의 단계에서 products를 그냥 보여주었는데, 우리의 설계대로 재고 목록 component를 작성하자
+  * 이번 예제에서는 `ng generate products-list`를 사용하지 않고 직접 `app.ts`에 컴포넌트를 작성
+  * application의 template `<products-list [productList]="products" (onProductSelected)="productWasSelected($event)"></products-list>`
+  * []는 해당 컴포넌트에 input으로 전달
+  * ()는 컴포넌트의 output
+    - (onProductSelected) - listen할 이벤트
+    - "productWasSelected" - 이벤트 핸들러
+    - $event 이벤트 핸들러에 전달될 특수한 변수
+  * 이제 `products-list`를 app으로 부터 완전히 분리
+    - `@Component` 옵션 설정
+      a. `inputs` 옵션 - app에서 `[productList]="products"`으로 주면 app에서는 `products`를 들고 있으며 `products-list`에서는 이를 인풋으로 받아서 인스턴스의 변수 `productList`고 받아 들고 있게 된다. (class에서 명시적으로 선언은 해줘야 함)
+      b. `inputs` 옵션 대신에 1장에서처럼 `@Input()` 어노테이션을 사용해도 된다.
+      c. `outputs` 옵션은 일반적인 `(on이벤트)="이벤트핸들러"에서 built-in 이벤트가 아닌 커스텀 이벤트를 사용할 때 유용하다
+      d. 
+1. 이번에는 `products-list`에 `product
