@@ -1,4 +1,4 @@
-# How Angular Works - 앵투 동작의 이해
+# How Angular Works - Angular 앱을 개발하는 방법
 
 ### 가장 먼저 알아야 할 것은 앵귤러2 어플리케이션은 Component들을 가지고 만든다는 점이다.
 ### 앵귤러2에서의 Component는 브라우저에게 새로운 tag를 가르치는 것으로 이해하면 좋다.
@@ -113,5 +113,6 @@ Model 코드는 Angular 에서 공식적으로 지정된 형식은 없다. 따�
 
 ### Data Architecture
 ng1과 달리 특정한 architecture를 (예: two-way binding) 강제하지 않는다. 원하는 대로 구현할 수 있지만, React와 같이 one-way binding을 권장하고 있다. 가장 많이 사용되는 것들은
+
 1. Observer 패턴 (RxJS 같은)
-2. Flux
+1. Flux
