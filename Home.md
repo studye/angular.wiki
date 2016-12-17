@@ -7,9 +7,10 @@
   1. [[Writing your First Angular 2 Web Application TypeScript (2)]]
   1. [[Writing your First Angular 2 Web Application TypeScript (3)]]
 2. `김상욱`: [[How Angular Works]]
-3-1. `현성식`: [[Built-in Directives]]
-3-2. `현성식`: [[Forms in Angular 2]]
-3-3. `현성식`: [[HTTP]]
+3. `현성식`: 
+  3. [[Built-in Directives]]
+  3. [[Forms in Angular 2]]
+  3. [[HTTP]]
 4. `김지한`: [[Routing]] 
 5. `이현철`: [[Dependency Injection]] 
 6. `김병관`: [[Data Architecture with Observables - Part 1: Services + Part 2: View Components]]  
