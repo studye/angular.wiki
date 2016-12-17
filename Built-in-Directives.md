@@ -1,4 +1,3 @@
-# Built in Directives 
 내장 Directives에 대해 알아본다
 
 ## NgIf
