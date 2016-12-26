@@ -17,3 +17,6 @@
 7. `밬주희`: [[Introduction to Redux with TypeScript + Intermediate Redux in Angular]] 
 8. `윤해든`: [[Advanced Components]]
 9. `손찬욱`: [[Testing]] 
+
+### Change-Detection inspect
+ - 2. How Angular Works : isSelected는 왜 많이 타는가?
