@@ -13,7 +13,27 @@ Angular2에서는 다음의 컴포넌트를 제공한다.
 - Validators : input을 검증
 - Observers : form의 입력을 감시하고 반응
 
+Angular2 에서 Form 을 생성하는 방식은 2가지로 볼 수 있다.
+- FormControl 방식
+- FormBuilder 방식
 
 ## FormControls and FormGroups
 
 ### FormControl
+- 1개의 input 을 표현
+- input의 value, valid, dirty, error 등의 상태를 캡슐화한 컴포넌트
+```html
+<input type="text" [formControl]="name" />
+```
+```javascript
+
+let nameControl = new FormControl("Nate");
+let name = nameControl.value;
+
+nameControl.errors; // StringMap<string, any> of error
+nameControl.dirty; // false
+nameControl.valid; // true
+```
+
+### FormGroup
+
