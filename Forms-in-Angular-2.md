@@ -1,4 +1,4 @@
-Angular2 에서 Form 부분의 컨트롤에대해 알아본다.
+Angular2 에서 Form 부분의 컨트롤에 대해 알아본다.
 
 # Form
 Form 부분은 매우 복잡하고 핸들링이 까다롭다
