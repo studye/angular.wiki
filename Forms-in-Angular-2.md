@@ -211,6 +211,153 @@ constructor(fb: FormBuilder) {
     this.sku = this.myForm.controls['sku'];
   }
 ```
+- 선언된 sku Control을 내부변수 sku 로 할당
+ - Form 빌드를 Class 와 View 에서 모두 사용가능
 - Validators.required 를 통해 필수입력 부분을 표시
+- Angular 공식 가이드에는 아래와 같은 부분이 제공 (https://angular.io/docs/ts/latest/api/forms/index/Validators-class.html)
+```javascript
+
+class Validators {
+    static required(control: AbstractControl) : {[key: string]: boolean}
+    static requiredTrue(control: AbstractControl) : {[key: string]: boolean}
+    static minLength(minLength: number) : ValidatorFn
+    static maxLength(maxLength: number) : ValidatorFn
+    static pattern(pattern: string|RegExp) : ValidatorFn
+    static nullValidator(c: AbstractControl) : {[key: string]: boolean}
+    static compose(validators: ValidatorFn[]) : ValidatorFn
+    static composeAsync(validators: AsyncValidatorFn[]) : AsyncValidatorFn
+}
+```
+### Validator 를 통한 메세지 노출
+- Form의 valid 프로퍼티 상태를 ngIf를 사용하여 UI 에 표현
+```javascript
+<div *ngIf="!sku.valid"
+           class="ui error message">SKU is invalid</div>
+```
+- Form의 errors 상태로 어떤 Validation 에러인지 UI 에 표현
+- Form 의 에러원인의 값으로 체크
+- errors 필드에는 객체형태로 에러의 원인이 기록되어있음.
+```javascript
+<div *ngIf="sku.hasError('required')"
+           class="ui error message">SKU is required</div>
+```
+- Css를 사용하여 표현도 가능
+```javascript
+ <div class="field"
+          [class.error]="!sku.valid && sku.touched">
+```
+- .touched 의 경우 Form 이 편집 되었는지의 상태
+- Class 변수로 접근 하지 않는 경우 View 내부 Form 변수로 접근하여 정의
+```javascript
+ <div *ngIf="!myForm.controls['sku'].valid"
+         class="ui error message">SKU is invalid</div>
+       <div *ngIf="myForm.controls['sku'].hasError('required')"
+         class="ui error message">SKU is required</div>
+```
+### Custom Validation
+- Validators의 compose 를 사용하여 커스텀 Validator 확장가능
+```javascript
+function skuValidator(control: FormControl): { [s: string]: boolean } {
+  if (!control.value.match(/^123/)) {
+    return {invalidSku: true};
+  }
+}
+```
+```javascript
+constructor(fb: FormBuilder) {
+    this.myForm = fb.group({
+      'sku':  ['', Validators.compose([
+        Validators.required, skuValidator])]
+    });
+
+    this.sku = this.myForm.controls['sku'];
+  }
+```
+- View 에서 hasError 를 통해 확인 가능
+```javascript
+ <div *ngIf="sku.hasError('invalidSku')"
+           class="ui error message">SKU must begin with <span>123</span></div>
+```
+
+## Form 변경의 감시
+- Form을 submit 하기 전까지는 Form 의 값에대해 핸들링을 할수 없음.
+- Form의 변경을 실시간으로 감지 하기위해 FormGroup, FormControl 에는 EventEmitter 를 내장
+ - EventEmitter 는 RX Observable 객체
+```javascript
+constructor(fb: FormBuilder) {
+    this.myForm = fb.group({
+      'sku':  ['', Validators.required]
+    });
+
+    this.sku = this.myForm.controls['sku'];
+
+    this.sku.valueChanges.subscribe(
+      (value: string) => {
+        console.log('sku changed to:', value);
+      }
+    );
+
+    this.myForm.valueChanges.subscribe(
+      (form: any) => {
+        console.log('form changed to:', form);
+      }
+    );
+
+  }
+```
+- FormGroup과 FormControl 에 모두 subscribe 를 사용하여 변경이벤트를 감지
+
+## ngModel
+- ngModel 은 특별한 directive 객체
+- Two-way Binding 설정
+ - 필요한 곳에서만 쓰기를 권장 (Angular1에서의 단점)
+-  [(ngModel)]="productName" 방식으로 Class내부 변수와 연결하고 입력 값이 바로 View에 반영
+```javascript
+@Component({
+  selector: 'demo-form-ng-model',
+  template: `
+  <div class="ui raised segment">
+    <h2 class="ui header">Demo Form: with ng-model</h2>
+
+    <div class="ui info message">
+      The product name is: {{productName}}
+    </div>
+
+    <form [formGroup]="myForm"
+          (ngSubmit)="onSubmit(myForm.value)"
+          class="ui form">
+
+      <div class="field">
+        <label for="productNameInput">Product Name</label>
+        <input type="text"
+               id="productNameInput"
+               placeholder="Product Name"
+               [formControl]="myForm.get('productName')"
+               [(ngModel)]="productName">
+      </div>
+
+      <div *ngIf="!myForm.valid"
+        class="ui error message">Form is invalid</div>
+      <button type="submit" class="ui button">Submit</button>
+    </form>
+
+  </div>
+  `
+})
+export class DemoFormNgModel {
+  myForm: FormGroup;
+  productName: string;
+
+  constructor(fb: FormBuilder) {
+    this.myForm = fb.group({
+      'productName':  ['', Validators.required]
+    });
+  }
+
+  onSubmit(value: string): void {
+    console.log('you submitted value: ', value);
+  }
+}
+```
 
 
