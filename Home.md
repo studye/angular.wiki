@@ -3,20 +3,20 @@
 ### Table of Contents
 
 1. `송효종`: 
-  1. [[Writing your First Angular 2 Web Application TypeScript (1)]]
-  1. [[Writing your First Angular 2 Web Application TypeScript (2)]]
-  1. [[Writing your First Angular 2 Web Application TypeScript (3)]]
-2. `김상욱`: [[How Angular Works]]
+  1. [[1.1 Writing your First Angular 2 Web Application TypeScript]]
+  1. [[1.2 Writing your First Angular 2 Web Application TypeScript]]
+  1. [[1.3 Writing your First Angular 2 Web Application TypeScript]]
+2. `김상욱`: [[2. How Angular Works]]
 3. `현성식`: 
-  3. [[Built-in Directives]]
-  3. [[Forms in Angular 2]]
-  3. [[HTTP]]
+  3. [[3.1 Built-in Directives]]
+  3. [[3.2 Forms in Angular 2]]
+  3. [[3.3 HTTP]]
 4. `김지한`: [[Routing]] 
 5. `이현철`: [[Dependency Injection]] 
 6. `김병관`: [[Data Architecture with Observables - Part 1: Services + Part 2: View Components]]  
 7. `밬주희`: [[Introduction to Redux with TypeScript + Intermediate Redux in Angular]] 
 8. `윤해든`: [[Advanced Components]]
-9. `손찬욱`: [[Testing]] 
+9. `손찬욱`: [[9. Testing]] 
 
 ### Change-Detection inspect
  - 2. How Angular Works : isSelected는 왜 많이 타는가?
