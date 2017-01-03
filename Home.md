@@ -12,10 +12,10 @@
   3. [[3.2 Forms in Angular 2]]
   3. [[3.3 HTTP]]
 4. `김지한`: [[4. Routing]] 
-5. `이현철`: [[Dependency Injection]] 
-6. `김병관`: [[Data Architecture with Observables - Part 1: Services + Part 2: View Components]]  
-7. `밬주희`: [[Introduction to Redux with TypeScript + Intermediate Redux in Angular]] 
-8. `윤해든`: [[Advanced Components]]
+5. `이현철`: [[5. Dependency Injection]] 
+6. `김병관`: [[6. Data Architecture with Observables - Part 1: Services + Part 2: View Components]]  
+7. `밬주희`: [[7. Introduction to Redux with TypeScript + Intermediate Redux in Angular]] 
+8. `윤해든`: [[8. Advanced Components]]
 9. `손찬욱`: [[9. Testing]] 
 
 ### Change-Detection inspect
