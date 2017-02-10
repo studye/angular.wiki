@@ -19,5 +19,3 @@
 9. `손찬욱`: [[9. Testing]] 
 
 10. [[Lifecycle Hook 호출 순서]]
-### Change-Detection inspect
- - 2. How Angular Works : isSelected는 왜 많이 타는가?
