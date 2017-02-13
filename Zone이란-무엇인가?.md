@@ -5,10 +5,11 @@ https://github.com/angular/zone.js/blob/master/dist/zone.js.d.ts#L250-L331
 
 
 # ngZone
-- Angular2에서는 NgZone을 기반으로 사용
-- ngZone의 onTurnDone 이벤트가 발생하면 전체 Application의 chagneDetector가 실행된다.
-
 https://angular.io/docs/ts/latest/api/core/index/NgZone-class.html
+
+- Angular2에서는 NgZone을 기반으로 사용
+- PlatformRef => ApplicationRef.tick() => Change Detection 발생
+
 
 ```js
 NgZone.prototype.forkInnerZoneWithAngularBehavior = function () {
@@ -63,6 +64,26 @@ NgZone.prototype.forkInnerZoneWithAngularBehavior = function () {
   - Angular가 변경 감지를 수행하는 힌트로, 더 많은 마이크로 태스크를 큐에 넣는 작업을 한다.
 ```
 this._zone.onMicrotaskEmpty.subscribe({ next: function () { _this._zone.run(function () { _this.tick(); }); } });
+```
+
+```js
+ApplicationRef_.prototype.tick = function () {
+    if (this._runningTick) {
+        throw new Error('ApplicationRef.tick is called recursively');
+    }
+    var /** @type {?} */ scope = ApplicationRef_._tickScope();
+    try {
+        this._runningTick = true;
+        this._views.forEach(function (view) { return view.ref.detectChanges(); });
+        if (this._enforceNoNewChanges) {
+            this._views.forEach(function (view) { return view.ref.checkNoChanges(); });
+        }
+    }
+    finally {
+        this._runningTick = false;
+        wtfLeave(scope);
+    }
+};
 ```
 
 - NgZone.onStable() - 마지막 onMicrotaskEmpty이 발생한 후, 더이상 microtask가 없는 경우.
