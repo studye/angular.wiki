@@ -17,5 +17,5 @@
 7. `밬주희`: [[7. Introduction to Redux with TypeScript + Intermediate Redux in Angular]] 
 8. `윤해든`: [[8. Advanced Components]]
 9. `손찬욱`: [[9. Testing]] 
-
 10. [[Lifecycle Hook 호출 순서]]
+11. [[Zone이란 무엇인가?]]
