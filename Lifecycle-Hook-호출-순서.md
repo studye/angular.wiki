@@ -24,5 +24,33 @@
 
 
 ***
-@angular/core/src/view/view.ts
+@angular/core/src/view/view.ts 의 lifecycle hooks 을 호출하는 부분...
 
+```` javascript 
+export function checkAndUpdateView(view: ViewData) {
+  Services.updateDirectives(checkAndUpdateNode, view);
+  execEmbeddedViewsAction(view, ViewAction.CheckAndUpdate);
+  execQueriesAction(view, NodeFlags.HasContentQuery, QueryAction.CheckAndUpdate);
+
+  // 초기화 상황인 경우 AfterContentInit -> AfterContentChecked 로 실행 됨을 알 수 있다.
+  callLifecycleHooksChildrenFirst(
+      view, NodeFlags.AfterContentChecked |
+          (view.state & ViewState.FirstCheck ? NodeFlags.AfterContentInit : 0));
+
+  Services.updateRenderer(checkAndUpdateNode, view);
+
+  execComponentViewsAction(view, ViewAction.CheckAndUpdate);
+  execQueriesAction(view, NodeFlags.HasViewQuery, QueryAction.CheckAndUpdate);
+
+  // 초기화 상황인 경우 AfterViewInit -> AfterViewChecked 로 실행 됨을 할 수 있다.
+  callLifecycleHooksChildrenFirst(
+      view, NodeFlags.AfterViewChecked |
+          (view.state & ViewState.FirstCheck ? NodeFlags.AfterViewInit : 0));
+
+  if (view.def.flags & ViewFlags.OnPush) {
+    view.state &= ~ViewState.ChecksEnabled;
+  }
+  view.state &= ~ViewState.FirstCheck;
+}
+
+```` 
