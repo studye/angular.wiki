@@ -22,3 +22,7 @@
 ----
 ![screenshot 2017-02-14 22 42 34](https://cloud.githubusercontent.com/assets/304682/22931181/011ec506-f307-11e6-96ba-13cb5efb2e86.png)
 
+
+***
+@angular/core/src/view/view.ts
+
