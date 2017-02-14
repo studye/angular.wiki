@@ -16,7 +16,7 @@
 
 ***
 
-<ng-content>를 포함한 경우의 hook 호출 순서
+\<ng-content\>를 포함한 경우의 hook 호출 순서
 
 ![screenshot 2017-02-14 22 42 25](https://cloud.githubusercontent.com/assets/304682/22931180/011a5cb4-f307-11e6-8c1f-032fa778782b.png)
 ----
