@@ -12,3 +12,13 @@
 각각 Content와 View가 지칭하는 것은 아래와 같음.  
 
 ![screenshot 2017-02-10 00 21 04](https://cloud.githubusercontent.com/assets/304682/22789622/dc72be9e-ef26-11e6-9fb7-ec0a4c7ec4b7.png)
+
+
+***
+
+<ng-content>를 포함한 경우의 hook 호출 순서
+
+![screenshot 2017-02-14 22 42 25](https://cloud.githubusercontent.com/assets/304682/22931180/011a5cb4-f307-11e6-8c1f-032fa778782b.png)
+----
+![screenshot 2017-02-14 22 42 34](https://cloud.githubusercontent.com/assets/304682/22931181/011ec506-f307-11e6-96ba-13cb5efb2e86.png)
+
