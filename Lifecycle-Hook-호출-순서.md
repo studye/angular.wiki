@@ -29,7 +29,7 @@
 ```` javascript 
 export function checkAndUpdateView(view: ViewData) {
   Services.updateDirectives(checkAndUpdateNode, view);
-  execEmbeddedViewsAction(view, ViewAction.CheckAndUpdate);
+  execEmbeddedViewsAction(view, ViewAction.CheckAndUpdate); // 하위의 checkAndUpdateView() 를 호출함.
   execQueriesAction(view, NodeFlags.HasContentQuery, QueryAction.CheckAndUpdate);
 
   // 초기화 상황인 경우 AfterContentInit -> AfterContentChecked 로 실행 됨을 알 수 있다.
@@ -39,7 +39,7 @@ export function checkAndUpdateView(view: ViewData) {
 
   Services.updateRenderer(checkAndUpdateNode, view);
 
-  execComponentViewsAction(view, ViewAction.CheckAndUpdate);
+  execComponentViewsAction(view, ViewAction.CheckAndUpdate); // 하위의 checkAndUpdateView() 를 호출함.
   execQueriesAction(view, NodeFlags.HasViewQuery, QueryAction.CheckAndUpdate);
 
   // 초기화 상황인 경우 AfterViewInit -> AfterViewChecked 로 실행 됨을 할 수 있다.
